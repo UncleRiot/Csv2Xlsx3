@@ -18,13 +18,13 @@ namespace Csv2Xlsx3
             }
 
             // Security review reminder: advisory only, never expires the application.
-            if (DateTime.Today >= new DateTime(2027, 12, 31))
-            {
-                ModernTheme.ShowMessage(
-                    LanguageManager.T("Message.SecurityReview"),
-                    LanguageManager.T("Message.SecurityReviewCaption"),
-                    MessageBoxIcon.Warning);
-            }
+            // if (DateTime.Today >= new DateTime(2027, 12, 31))
+            // {
+            //     ModernTheme.ShowMessage(
+            //         LanguageManager.T("Message.SecurityReview"),
+            //         LanguageManager.T("Message.SecurityReviewCaption"),
+            //         MessageBoxIcon.Warning);
+            // }
 
             Application.Run(new MainForm(args));
         }
