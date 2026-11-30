@@ -330,6 +330,8 @@ namespace Csv2Xlsx3
 
             language["Message.DoneCaption"] = "Done";
             language["Message.ErrorCaption"] = "Error";
+            language["Message.SecurityReviewCaption"] = "Security review";
+            language["Message.SecurityReview"] = "Please review the source code and dependencies for security vulnerabilities.";
             language["Message.BatchDoneCaption"] = "Batch job finished";
             language["Message.SaveSuccess"] = "Successfully saved!";
             language["Message.ConvertSuccess"] = "File was converted successfully:\\n{0}";
@@ -400,6 +402,8 @@ namespace Csv2Xlsx3
 
             language["Message.DoneCaption"] = "Fertig";
             language["Message.ErrorCaption"] = "Fehler";
+            language["Message.SecurityReviewCaption"] = "Sicherheitshinweis";
+            language["Message.SecurityReview"] = "Bitte prüfen Sie den Quellcode und die Abhängigkeiten auf Sicherheitslücken.";
             language["Message.BatchDoneCaption"] = "Batchjob beendet";
             language["Message.SaveSuccess"] = "Erfolgreich gespeichert!";
             language["Message.ConvertSuccess"] = "Datei wurde erfolgreich konvertiert:\\n{0}";

@@ -136,8 +136,6 @@ namespace Csv2Xlsx3
         private void ApplyAboutLayout()
         {
             ClientSize = ModernTheme.AboutFormSize;
-            MinimumSize = Size;
-            MaximumSize = Size;
 
             int contentTop = ModernTheme.TitleBarHeight + ModernTheme.AboutContentTop;
             int textTop = ModernTheme.TitleBarHeight + ModernTheme.AboutTextTop;
@@ -170,14 +168,21 @@ namespace Csv2Xlsx3
             labelInfo.Location = new Point(
                 ModernTheme.AboutOuterMargin,
                 ModernTheme.TitleBarHeight + ModernTheme.AboutInfoTop);
-            labelInfo.Size = new Size(
-                ClientSize.Width - ModernTheme.AboutOuterMargin * 2,
-                ModernTheme.AboutInfoHeight);
+            int infoWidth = ClientSize.Width - ModernTheme.AboutOuterMargin * 2;
+            labelInfo.AutoSize = false;
+            labelInfo.MaximumSize = new Size(infoWidth, 0);
             labelInfo.TextAlign = ContentAlignment.MiddleLeft;
+            int infoHeight = Math.Max(ModernTheme.AboutInfoHeight,
+                labelInfo.GetPreferredSize(new Size(infoWidth, 0)).Height + 4);
+            labelInfo.Size = new Size(infoWidth, infoHeight);
+
+            // Reserve additional space for wrapped localized text before positioning buttons.
+            int extraInfoHeight = infoHeight - ModernTheme.AboutInfoHeight;
+            ClientSize = new Size(ClientSize.Width, ClientSize.Height + extraInfoHeight);
 
             btnKoFi.Location = new Point(
                 ModernTheme.AboutOuterMargin,
-                ModernTheme.TitleBarHeight + ModernTheme.AboutKoFiTop);
+                ModernTheme.TitleBarHeight + ModernTheme.AboutKoFiTop + extraInfoHeight);
             btnKoFi.Size = ModernTheme.AboutKoFiButtonSize;
             btnKoFi.Padding = Padding.Empty;
             btnKoFi.ImageAlign = ContentAlignment.MiddleCenter;
@@ -188,6 +193,9 @@ namespace Csv2Xlsx3
             btnOk.Location = new Point(
                 ClientSize.Width - ModernTheme.AboutOuterMargin - btnOk.Width,
                 ClientSize.Height - ModernTheme.AboutOuterMargin - btnOk.Height);
+
+            MinimumSize = Size;
+            MaximumSize = Size;
         }
 
         private void ApplyAboutTheme()

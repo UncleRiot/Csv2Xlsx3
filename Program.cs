@@ -17,12 +17,16 @@ namespace Csv2Xlsx3
                 return;
             }
 
-            Application.Run(new MainForm(args));
-        }
+            // Security review reminder: advisory only, never expires the application.
+            if (DateTime.Today >= new DateTime(2027, 12, 31))
+            {
+                ModernTheme.ShowMessage(
+                    LanguageManager.T("Message.SecurityReview"),
+                    LanguageManager.T("Message.SecurityReviewCaption"),
+                    MessageBoxIcon.Warning);
+            }
 
-        public static DateTime GetExpiryDate()
-        {
-            return new DateTime(2026, 12, 31);
+            Application.Run(new MainForm(args));
         }
     }
 }

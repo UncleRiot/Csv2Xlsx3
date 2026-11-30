@@ -79,17 +79,6 @@ namespace Csv2Xlsx3
         {
             _args = args;
 
-            DateTime expiry = new DateTime(2026, 12, 31);
-            if (DateTime.Now.Date > expiry)
-            {
-                ModernTheme.ShowMessage(
-                    "The trial version of this application has expired.\n\nPlease contact the author.",
-                    "Trial period expired",
-                    MessageBoxIcon.Stop);
-                Environment.Exit(0);
-                return;
-            }
-
             InitializeComponent();
             ApplyLanguage();
             StartPosition = FormStartPosition.CenterScreen;
